@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: aurix-brain-server
+    runtime: python
+    pythonVersion: 3.11
+    buildCommand: "pip install -r requirements.txt && python brain_server.py"
+    startCommand: "gunicorn -w 4 -b 0.0.0.0:$PORT brain_server:app"
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: PYTHON_VERSION
+        value: 3.11
+      - key: DEBUG
+        value: false
+      - key: ENABLE_REGISTRATION
+        value: true
+      - key: MAX_DEVICES
+        value: 1000
+    plan: standard
+    regions:
+      - us-east-1
+
+databases:
+  - name: aurix-db
+    engine: postgres
+    plan: standard
+    version: 15
